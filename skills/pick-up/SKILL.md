@@ -1,6 +1,6 @@
 ---
 name: pick-up
-description: Picks up one pog by name (POGflow). Finds the pog the user named, checks that its copy is current and that no other session is on it, reads all of it and the plan it links, then carries on from Next. Use when the user types /pick-up sorter-tags or says "pick up sorter-tags", often with an answer attached ("pick up sorter-tags. One tag per unit"). Use it only when asked, in a message or in standing instructions such as CLAUDE.md, never on your own. A session that already holds a pog also uses it after a compaction or a long gap, to re-read the pog from disk.
+description: Picks up one pog by name (POGflow). Finds the pog the user named, checks that its copy is current and that no other session is on it, reads all of it and the plan it links, then asks what still waits on the user, or carries on from Next when nothing does. Use when the user types /pick-up sorter-tags or says "pick up sorter-tags", often with an answer attached ("pick up sorter-tags. One tag per unit"). Use it only when asked, in a message or in standing instructions such as CLAUDE.md, never on your own. A session that already holds a pog also uses it after a compaction or a long gap, to re-read the pog from disk.
 argument-hint: "<pog name> [answer]"
 ---
 
@@ -15,7 +15,8 @@ The terms (pog, face, log, notes, stack, pick up, slam, flip) are defined in the
 5. **Check nobody else is on it.** Look at `git status --porcelain -- pogs/<file>` and every log line from today, not only the top one. If the file has uncommitted changes on this machine, or one of those lines carries another session's id (or no id, and another machine), show the user each such line and ask whether another session is still on this pog (a line may be an answer written by a session that does not hold it). If one is, say the pog is in use and do not pick it up, unless the user says to go ahead anyway; an answer that came with the request still goes into the pog, through the slam skill's step 12. This session's own id is found as the slam skill's step 7 says. Leave what is there as it is.
 6. **Read.** Read the whole pog, the plan it links, and every Q with no A.
 7. **Answer or new work.** If the user's message carried an answer, use the slam skill to write the A beside its Q before starting work. If the user confirmed new work, slam at once so the pog exists on origin.
-8. **Say where it stands, then carry on.** Three lines: State, what waits on the user with its dates, Next. Then do the work. From here the slam skill runs at each of the moments its description names.
+8. **Say where it stands.** Three lines: State, what the Waiting line names with its dates, Next.
+9. **Hand back, or carry on.** If the Waiting line names anything, end that message by asking each item, and run nothing after it. Pick up does not do the work when something waits: the work starts in the user's reply. If the line names nothing, carry on from Next. From here the slam skill runs at each of the moments its description names.
 
 ## Never
 
