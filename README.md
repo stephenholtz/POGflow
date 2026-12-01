@@ -42,7 +42,7 @@ Plan: `plans/sorter-tags.md`
 **Q (2026-11-09):** can a unit take one tag, or several? **A:**
 ```
 
-The four lines under the title are the **face**: the State (`open`, `parked` or `done`), Tags for topics, what waits on you, and the next step. The Waiting label carries your name. The **log** gets a dated line whenever something happened, newest first, with the computer and the session that wrote it. **Notes** hold the rest: the plan link, and each question with its answer.
+The four lines under the title are the **face**: the State (`open`, `parked` or `done`), Tags for topics, what waits on you, and the next step. The Waiting label carries your name. The **log** gets a dated line whenever something happened, newest first, with the computer and the session that wrote it. **Notes** hold the rest: the plan link, each question with its answer, and your decisions.
 
 ## Make, stack, pick up, slam, flip
 
@@ -93,6 +93,17 @@ Plans are Markdown files under `plans/`, like the ones Claude Code writes in pla
 - **A session asks before picking up a pog that may be in use.** If a different session wrote in the pog's log today, the new session asks you whether the other one is closed. If the other is still open, the new session leaves the pog alone unless you say otherwise.
 - **A pog can be split** when part of its work should go on separately, for example in a second session. Ask the session that holds the pog to split it. You and that session decide what moves to the new pog.
 
+## Long pogs
+
+There is a tension in a pog's history. It is useful: you read it later to see what happened and why. It is also context bloat: a session reads it every time it picks the pog up, including what later turned out wrong. The rules below keep what a session reads short, and delete nothing.
+
+- **A log line is one sentence.** It says what happened, how it came out, and why the session stopped. The detail goes where it belongs, such as the plan or the repo's docs. The line says where.
+- **The log is never trimmed.** A line that takes something back says what, and gives the earlier line's date. The earlier line stays as it is.
+- **Next names one step.** What comes after it goes in the notes.
+- **Your decisions go in the notes,** dated, in your words.
+- **Start a fresh pog when the work has moved on, or the pog is too long to plan from.** Ask the session that holds the pog to start one. You and that session decide what the fresh pog carries. The old pog is flipped and keeps its log and notes. Each pog names the other.
+- **A fresh pog takes no log lines from the old one.** A session writes log lines like the ones already there, so a long log gets long lines. Pick the fresh pog up in a new session, so that session never reads the old one.
+
 ## Install
 
 The skills are for Claude Code.
@@ -108,7 +119,7 @@ The skills are for Claude Code.
 
 New sessions then have `/stack`, `/pick-up` and `/slam`. If another command already uses a short name, the full ones are `/pogflow:stack` and so on. To update, run `git pull` in `~/.claude/skills/pogflow`.
 
-- **Ask in plain words or type a command.** Making a pog, flip, park, reopen and split have no command of their own: say "make a pog for this", "flip it", "park it", "split that off".
+- **Ask in plain words or type a command.** Only stack, pick up and slam have a command. For the rest, say "make a pog for this", "flip it", "park it", "split that off" or "start a fresh pog".
 - **POGflow commits only pog files,** plus a plan when it adds a new pog's link there. Your other work is committed as before, when you say. The push also sends any commits already on that branch.
 - **A session started in another repo** finds the meta repository's `pogs/` when that repo's own CLAUDE.md says where it is, for example "Open work is in `~/repos/meta/pogs/`".
 - **To have every new session print the stack,** say so in your CLAUDE.md.
