@@ -47,7 +47,7 @@ The four lines under the title are the **face**: the State (`open`, `parked` or 
 ## Make, stack, pick up, slam, flip
 
 - **make:** you ask for a pog when new work starts, and the session writes the file. A session may suggest one. A one-off, such as a typo fix, needs none.
-- **stack:** a list of every open pog, those waiting on you first. Ask for it when you start with nothing in mind.
+- **stack:** a list of every open pog. Ask for it when you start with nothing in mind.
 - **pick up:** the session reads the pog you name. If anything still waits on you it asks you that and stops, even where there is work it could get on with. Otherwise it carries on from the next step.
 - **slam:** the session saves the pog. It pulls, updates the face and log, then commits and pushes the pog file. It does this on its own each time it hands back to you, with a question or with its work done, and again when you answer one of its questions, until you tell it not to. If it cannot push, it tells you.
 - **flip:** you say a pog is finished or dropped. The session asks once whether any of its notes are worth keeping. If so, it copies them into the repo's docs or the plan first, and the pog stays open until that is done. Then it sets State to `done`. The file stays as the record.
@@ -69,7 +69,7 @@ The pog now reads as in [A pog](#a-pog) above. The next day, in a new session on
 
 > **Stephen:** what's on the stack?
 >
-> **Session:** One thing waits on you. sorter-tags: pick the tag rule, one tag per unit or several (2026-11-09).
+> **Session:** One pog is open, sorter-tags. Waiting on you: pick the tag rule, one tag per unit or several (2026-11-09). Next: the summary view, once the tag rule is set.
 >
 > **Stephen:** pick up sorter-tags. One tag per unit.
 >
