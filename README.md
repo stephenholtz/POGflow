@@ -49,7 +49,7 @@ The four lines under the title are the **face**: the State (`open`, `parked` or 
 - **make:** you ask for a pog when new work starts, and the session writes the file. A session may suggest one. A one-off, such as a typo fix, needs none.
 - **stack:** a list of every open pog. Ask for it when you start with nothing in mind.
 - **pick up:** the session reads the pog you name. It tells you what waits on you and what the next step is, then stops. The work starts when you say so.
-- **slam:** the session saves the pog. It pulls, updates the face and log, then commits and pushes the pog file. It does this on its own each time it hands back to you, with a question or with its work done, and again when you answer one of its questions, until you tell it not to. If it cannot push, it tells you.
+- **slam:** the session saves the pog. It pulls, updates the face and log, then commits and pushes the pog file. It does this on its own whenever the face changes (the State, what waits on you, or the next step) and at the end of a sitting, until you tell it not to. If it cannot push, it tells you.
 - **flip:** you say a pog is finished or dropped. The session asks once whether any of its notes are worth keeping. If so, it copies them into the repo's docs or the plan first, and the pog stays open until that is done. Then it sets State to `done`. The file stays as the record.
 - **park, reopen:** set a pog aside, or bring it back.
 
@@ -103,7 +103,7 @@ Plans are Markdown files under `plans/`, like the ones Claude Code writes in pla
 
 There is a tension in a pog's history. It is useful: you read it later to see what happened and why. It is also context bloat: a session reads it every time it picks the pog up, including what later turned out wrong. The rules below keep what a session reads short, and delete nothing.
 
-- **A log line is one sentence.** It says what happened, how it came out, and why the session stopped. The detail goes where it belongs, such as the plan or the repo's docs. The line says where.
+- **A log line is one sentence,** of 200 characters at most; slam checks it. It says what happened, how it came out, and why the session stopped. For a longer one, the session asks you first and says why. The detail goes where it belongs, such as the plan or the repo's docs. The line says where.
 - **The log is never trimmed.** A line that takes something back says what, and gives the earlier line's date. The earlier line stays as it is.
 - **Next names one step.** What comes after it goes in the notes.
 - **Your decisions go in the notes,** dated, in your words.
